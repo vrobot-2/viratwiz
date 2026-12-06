@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3D Models — Virat Ram</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css?v=4"></head><body>
 <canvas id="fx"></canvas>
-<nav><a class="logo" href="index.html">VIRAT<b>.</b>WIZ</a><ul><li><a href="index.html">Home</a></li><li><a href="showcase.html">Web</a></li><li><a href="models.html" class=on>3D</a></li><li><a href="photography.html">Photos</a></li></ul></nav>
+<nav><a class="logo" href="/">VIRAT<b>.</b>WIZ</a><ul><li><a href="/">Home</a></li><li><a href="/showcase">Web</a></li><li><a href="/models" class=on>3D</a></li><li><a href="/photography">Photos</a></li></ul></nav>
 <main><div class="ph wrap"><div class="kick">CAD · Blender · WebGL</div><h1><span class="ln"><span class="w">3D</span></span><span class="ln"><span class="w o">Models</span></span></h1><p>Drag to rotate, scroll to zoom. Everything below is rendered live in your browser with bloom, tone mapping and anti-aliasing.</p></div><section style="padding-top:20px"><div class="wrap">
 <div class="lab fade">Live 3D · drag to rotate</div>
 <div class="vgrid">
@@ -15,9 +15,9 @@
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/jsm/"}}</script>
 <script type="module">
 import {mount} from './viewer.js';
-mount(document.getElementById('v-phx'),{src:'models/phoenix.glb',rot:[-1,0,0],robust:1,crease:.6,bloom:.3,rotate:1.2,fit:1.05});
-mount(document.getElementById('v-pro'),{src:'models/protec2.glb',crease:.9,env:2.2,exposure:1.25,bloom:.3,rotate:1.6,fit:1.1});
-document.getElementById('dc-load').onclick=e=>{e.target.remove();mount(document.getElementById('v-dc'),{src:'models/datacool.glb',bloom:.5,rotate:.6,fit:1.0})};
+mount(document.getElementById('v-phx'),{src:'3d-assets/phoenix.glb',rot:[-1,0,0],robust:1,crease:.6,bloom:.3,rotate:1.2,fit:1.05});
+mount(document.getElementById('v-pro'),{src:'3d-assets/protec2.glb',crease:.9,env:2.2,exposure:1.25,bloom:.3,rotate:1.6,fit:1.1});
+document.getElementById('dc-load').onclick=e=>{e.target.remove();mount(document.getElementById('v-dc'),{src:'3d-assets/datacool.glb',bloom:.5,rotate:.6,fit:1.0})};
 </script></main>
 <footer id="contact"><div class="wrap"><div class="lab">Contact</div><a class="big" href="mailto:virponugoti@gmail.com">Let's talk →</a>
 <div class="links"><a href="#">GitHub</a><a href="https://www.linkedin.com/in/virat-ram" target="_blank" rel="noopener">LinkedIn</a><a href="#">YouTube</a><a href="https://www.instagram.com/vrobot_2/" target="_blank" rel="noopener">Instagram</a><span>© 2026 Virat Ram Ponugoti</span></div></div></footer>
