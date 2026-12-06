@@ -45,3 +45,29 @@ if(st){const img=$('img',st),tag=$('.tag',st);let set='hero',n=36,idx=0,drag=fal
 // lightbox
 const lb=$('#lb');if(lb){$$('.shot img').forEach(i=>i.addEventListener('click',()=>{$('img',lb).src=i.src;lb.classList.add('on')}));lb.addEventListener('click',()=>lb.classList.remove('on'))}
 })();
+(()=>{
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm)return;
+const $$=(q,r=document)=>[...r.querySelectorAll(q)];
+// stagger siblings
+const groups=new Map();$$('.fade').forEach(el=>{const p=el.parentElement;groups.set(p,(groups.get(p)||[]).concat(el))});
+groups.forEach(list=>{if(list.length>1)list.forEach((el,i)=>el.style.transitionDelay=Math.min(i,8)*70+'ms')});
+$$('.stats>*,.gauges>*,.proj a,.mgrid>*,.panes>*,.vgrid>*').forEach((el,i)=>{if(!el.classList.contains('fade')){el.classList.add('fade');el.style.transitionDelay=(i%6)*80+'ms';new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.15}).observe(el)}});
+// cursor glow
+const gl=document.createElement('div');gl.className='glow';document.body.appendChild(gl);let gx=innerWidth/2,gy=innerHeight/2,tx=gx,ty=gy;
+addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY});(function f(){gx+=(tx-gx)*.1;gy+=(ty-gy)*.1;gl.style.transform=`translate(${gx}px,${gy}px)`;requestAnimationFrame(f)})();
+// card tilt
+$$('.mcard,.pane,.stat,.vcard,.gauge').forEach(c=>{c.classList.add('tilt');
+ c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${-y*4}deg) rotateY(${x*5}deg) translateY(-3px)`});
+ c.addEventListener('mouseleave',()=>c.style.transform='')});
+// magnetic buttons
+$$('.btn').forEach(b=>{b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('mouseleave',()=>b.style.transform='')});
+// hero parallax + nav hide on scroll down
+const h1=document.querySelector('.hero h1,.ph h1'),nav=document.querySelector('nav');let ly=0;
+addEventListener('scroll',()=>{const y=scrollY;if(h1&&y<900){h1.style.transform=`translateY(${y*.18}px)`;h1.style.opacity=Math.max(0,1-y/700)}
+ if(nav){nav.classList.toggle('hide',y>ly&&y>300);}ly=y},{passive:true});
+// page wipe transition
+const wipe=document.createElement('div');wipe.className='wipe';document.body.appendChild(wipe);
+$$('a[href]').forEach(a=>{const h=a.getAttribute('href');if(!h||h[0]==='#'||/^(https?:|mailto:)/.test(h)||a.target==='_blank')return;
+ a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();wipe.classList.add('on');setTimeout(()=>location.href=h,520)})});
+addEventListener('pageshow',e=>{if(e.persisted)wipe.classList.remove('on')});
+})();
