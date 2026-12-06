@@ -15,7 +15,7 @@
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/jsm/"}}</script>
 <script type="module">
 import {mount} from './viewer.js';
-mount(document.getElementById('v-phx'),{src:'models/phoenix.glb',crease:.6,bloom:.3,rotate:1.2,fit:1.45});
+mount(document.getElementById('v-phx'),{src:'models/phoenix.glb',rot:[-1,0,0],robust:1,crease:.6,bloom:.3,rotate:1.2,fit:1.05});
 mount(document.getElementById('v-pro'),{src:'models/protec2.glb',crease:.9,env:2.2,exposure:1.25,bloom:.3,rotate:1.6,fit:1.1});
 document.getElementById('dc-load').onclick=e=>{e.target.remove();mount(document.getElementById('v-dc'),{src:'models/datacool.glb',bloom:.5,rotate:.6,fit:1.0})};
 </script></main>

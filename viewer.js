@@ -51,9 +51,15 @@ export function mount(el,opts){
 
   loader.load(o.src,g=>{
     const m=g.scene;
+    const q=new URLSearchParams(location.search).get('rot');const rr=(q&&el.id==='v-phx')?q.split(',').map(Number):o.rot;if(rr){m.rotation.set(rr[0]*Math.PI/2,rr[1]*Math.PI/2,rr[2]*Math.PI/2);m.updateMatrixWorld(true)}
     if(o.crease)m.traverse(n=>{if(n.isMesh&&n.geometry){const g=n.geometry;n.geometry=toCreasedNormals(g,o.crease);g.dispose()}});
     m.traverse(n=>{if(n.isMesh){n.castShadow=true;n.receiveShadow=false;if(n.material){n.material.envMapIntensity=1;}}});
-    const box=new THREE.Box3().setFromObject(m),sz=box.getSize(new THREE.Vector3()),ct=box.getCenter(new THREE.Vector3());
+    let box=new THREE.Box3().setFromObject(m);
+    if(o.robust){m.updateMatrixWorld(true);const cs=[[],[],[]],tmp=new THREE.Box3(),c=new THREE.Vector3();
+      m.traverse(n=>{if(n.isMesh){n.geometry.computeBoundingBox();tmp.copy(n.geometry.boundingBox).applyMatrix4(n.matrixWorld);tmp.getCenter(c);cs[0].push(c.x);cs[1].push(c.y);cs[2].push(c.z)}});
+      const q=(a,p)=>{a.sort((x,y)=>x-y);return a[Math.min(a.length-1,Math.max(0,Math.floor(p*(a.length-1))))]};
+      const lo=cs.map(a=>q(a,.02)),hi=cs.map(a=>q(a,.98));box=new THREE.Box3(new THREE.Vector3(...lo),new THREE.Vector3(...hi)).expandByScalar(.03)}
+    const sz=box.getSize(new THREE.Vector3()),ct=box.getCenter(new THREE.Vector3());
     (window.__sz??={})[el.id]=sz.toArray();m.position.sub(ct);m.position.y+=sz.y/2;  // sit on floor
     const R=Math.max(sz.x,sz.z)*.5,L=Math.max(sz.x,sz.y,sz.z);
     scene.add(m);
